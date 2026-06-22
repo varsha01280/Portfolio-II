@@ -1,518 +1,783 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Varsha · Portfolio</title>
-  <!-- Font Awesome (free icons) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Varsha · Portfolio</title>
+    <!-- Font Awesome (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
 
-    body {
-      background: #f8faff;
-      color: #1e1e2f;
-      line-height: 1.6;
-    }
+        body {
+            background: #f4f8ff;
+            color: #1a1f2e;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 48px;
+            box-shadow: 0 30px 60px rgba(0, 20, 40, 0.08);
+            padding: 50px 50px 40px;
+            animation: fadeIn 0.8s ease-out;
+        }
 
-    /* ---------- HERO ---------- */
-    .hero {
-      background: linear-gradient(145deg, #f0f4ff 0%, #e6edfd 100%);
-      padding: 60px 0 40px;
-      border-bottom: 2px solid #d0d9f0;
-      text-align: center;
-    }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
 
-    .hero-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
+        /* ---------- HERO (centered) ---------- */
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
 
-    .profile-img {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 6px solid white;
-      box-shadow: 0 12px 28px rgba(0, 20, 60, 0.15);
-      background: #fff;
-    }
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #f0f6ff;
+            box-shadow: 0 12px 28px rgba(0, 20, 60, 0.10);
+            background: #fff;
+            margin-bottom: 16px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: float 6s ease-in-out infinite;
+        }
 
-    .hero h1 {
-      font-size: 2.8rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      color: #0b1a3a;
-    }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
 
-    .hero .badge {
-      background: #1f3a6b;
-      color: white;
-      padding: 8px 24px;
-      border-radius: 40px;
-      font-weight: 500;
-      font-size: 1.1rem;
-      display: inline-block;
-      box-shadow: 0 4px 10px rgba(0, 20, 50, 0.1);
-    }
+        .profile-img:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(26, 67, 142, 0.20);
+        }
 
-    .tagline {
-      font-size: 1.2rem;
-      max-width: 600px;
-      color: #1f2b4b;
-      font-weight: 400;
-    }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0b1a3a;
+            letter-spacing: -0.5px;
+            animation: slideDown 0.6s ease-out;
+        }
 
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      margin-top: 8px;
-    }
+        @keyframes slideDown {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
 
-    .links a {
-      background: white;
-      padding: 10px 22px;
-      border-radius: 40px;
-      font-weight: 500;
-      color: #0b1a3a;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-      border: 1px solid #ccd7f0;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.95rem;
-    }
+        .hero .badge {
+            background: #1f3a6b;
+            color: white;
+            padding: 8px 28px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 1rem;
+            display: inline-block;
+            margin: 6px 0 10px;
+            transition: transform 0.3s ease;
+        }
 
-    .links a i {
-      font-size: 1.1rem;
-      color: #1f3a6b;
-    }
+        .hero .badge:hover {
+            transform: scale(1.05);
+        }
 
-    .links a:hover {
-      background: #1f3a6b;
-      color: white;
-      border-color: #1f3a6b;
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(26, 67, 142, 0.15);
-    }
+        .hero .tagline {
+            font-size: 1.15rem;
+            color: #2a3b66;
+            max-width: 650px;
+            margin: 0 auto 14px;
+        }
 
-    .links a:hover i {
-      color: white;
-    }
+        .hero .links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
 
-    /* ---------- SECTIONS ---------- */
-    section {
-      padding: 48px 0 32px;
-      border-bottom: 1px solid #e4eaf9;
-    }
+        .hero .links a {
+            background: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #0b1a3a;
+            text-decoration: none;
+            border: 1px solid #ccd7f0;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
 
-    section:last-of-type {
-      border-bottom: none;
-    }
+        .hero .links a i {
+            color: #1f3a6b;
+            transition: color 0.3s ease;
+        }
 
-    .section-title {
-      font-size: 2rem;
-      font-weight: 600;
-      color: #0b1a3a;
-      margin-bottom: 28px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+        .hero .links a:hover {
+            background: #1f3a6b;
+            color: white;
+            border-color: #1f3a6b;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(26, 67, 142, 0.15);
+        }
 
-    .section-title i {
-      color: #2a4b8a;
-      font-size: 1.8rem;
-    }
+        .hero .links a:hover i {
+            color: white;
+        }
 
-    /* about */
-    .about-text {
-      font-size: 1.1rem;
-      max-width: 800px;
-      background: white;
-      padding: 28px 32px;
-      border-radius: 28px;
-      box-shadow: 0 6px 20px rgba(0, 20, 40, 0.04);
-      border: 1px solid #eef3fe;
-      line-height: 1.8;
-    }
+        /* ---------- SECTIONS ---------- */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0b1a3a;
+            margin: 40px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #eef3fc;
+            padding-bottom: 10px;
+            animation: slideIn 0.5s ease-out;
+        }
 
-    /* skill grid */
-    .skill-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 16px;
-    }
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateX(-20px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
 
-    .skill-card {
-      background: white;
-      padding: 18px 12px;
-      border-radius: 24px;
-      text-align: center;
-      font-weight: 500;
-      border: 1px solid #e3ebfc;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
-      transition: 0.2s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
+        .section-title i {
+            color: #1f3a6b;
+            font-size: 1.6rem;
+        }
 
-    .skill-card i {
-      font-size: 1.8rem;
-      color: #1f3a6b;
-    }
+        /* About */
+        .about-text {
+            background: #f5f9ff;
+            padding: 28px 32px;
+            border-radius: 28px;
+            border: 1px solid #e3ebfc;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #1a2744;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
 
-    .skill-card:hover {
-      transform: scale(1.02);
-      border-color: #a7bce6;
-      background: #f9fcff;
-    }
+        .about-text:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(26, 67, 142, 0.06);
+        }
 
-    /* categories */
-    .skill-category {
-      margin-top: 28px;
-    }
+        /* Career Objective */
+        .objective-box {
+            background: linear-gradient(135deg, #f0f6ff, #e8effd);
+            padding: 24px 32px;
+            border-radius: 28px;
+            border-left: 6px solid #1f3a6b;
+            font-size: 1.02rem;
+            line-height: 1.7;
+            color: #1a2744;
+            margin-top: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
 
-    .skill-category h4 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: #1f2b4b;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+        .objective-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(26, 67, 142, 0.08);
+        }
 
-    .skill-category h4 i {
-      color: #2a4b8a;
-    }
+        .objective-box strong {
+            color: #0b1a3a;
+        }
 
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+        /* Education - flash cards row */
+        .edu-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 8px 0 10px;
+        }
 
-    .skill-tag {
-      background: white;
-      padding: 8px 20px;
-      border-radius: 40px;
-      border: 1px solid #d8e2f7;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: #14213d;
-    }
+        .edu-flash {
+            background: #f5f9ff;
+            border: 1px solid #e3ebfc;
+            border-radius: 24px;
+            padding: 18px 24px;
+            flex: 1 1 180px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+            animation: cardPop 0.5s ease-out;
+        }
 
-    /* projects */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 24px;
-    }
+        @keyframes cardPop {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
 
-    .project-card {
-      background: white;
-      padding: 24px 24px 28px;
-      border-radius: 28px;
-      border: 1px solid #e9effd;
-      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.02);
-      transition: 0.25s ease;
-    }
+        .edu-flash:hover {
+            background: white;
+            border-color: #b6caf0;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(26, 67, 142, 0.08);
+        }
 
-    .project-card:hover {
-      border-color: #b6caf0;
-      box-shadow: 0 12px 28px rgba(20, 50, 100, 0.06);
-      transform: translateY(-4px);
-    }
+        .edu-flash h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0b1a3a;
+        }
 
-    .project-card h3 {
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: #0b1a3a;
-      margin-bottom: 8px;
-    }
+        .edu-flash .school {
+            font-size: 0.85rem;
+            color: #2a3b66;
+            opacity: 0.8;
+        }
 
-    .project-card .tech {
-      display: inline-block;
-      background: #eef3fe;
-      padding: 4px 16px;
-      border-radius: 40px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #1f3a6b;
-      margin-bottom: 12px;
-    }
+        .edu-flash .marks {
+            background: #eef3fe;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #0b1a3a;
+            display: inline-block;
+            margin-top: 6px;
+        }
 
-    .project-card p {
-      color: #2a3457;
-      margin-bottom: 6px;
-    }
+        .edu-flash .marks span {
+            color: #1f3a6b;
+        }
 
-    /* achievements */
-    .achievement-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+        /* Current Focus - special card */
+        .focus-card {
+            background: linear-gradient(135deg, #1f3a6b, #2a4b8a);
+            color: white;
+            border-radius: 28px;
+            padding: 24px 32px;
+            margin: 10px 0 8px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideIn 0.6s ease-out;
+        }
 
-    .achievement-item {
-      background: white;
-      padding: 20px 28px;
-      border-radius: 24px;
-      border-left: 6px solid #1f3a6b;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-      border: 1px solid #e8effd;
-      border-left-width: 8px;
-    }
+        .focus-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(26, 67, 142, 0.25);
+        }
 
-    .achievement-item strong {
-      color: #0b1a3a;
-      font-size: 1.1rem;
-    }
+        .focus-card .focus-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-    .achievement-item i {
-      color: #f4b942;
-      margin-right: 8px;
-    }
+        .focus-card .focus-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
 
-    /* contact */
-    .contact-info {
-      background: white;
-      padding: 24px 32px;
-      border-radius: 40px;
-      display: inline-flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      border: 1px solid #e2ebfd;
-    }
+        .focus-card .focus-tag {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
 
-    .contact-info a {
-      color: #1f3a6b;
-      text-decoration: none;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
+        .focus-card .focus-tag:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
 
-    .contact-info a i {
-      font-size: 1.2rem;
-    }
+        /* Flash Grid for Skills, Projects, Achievements */
+        .flash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 10px;
+        }
 
-    /* responsive */
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 2.2rem;
-      }
-      .links a {
-        padding: 8px 16px;
-        font-size: 0.9rem;
-      }
-      .skill-grid {
-        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      }
-    }
-  </style>
+        .flash-card {
+            background: #f9fcff;
+            border: 1px solid #e8effd;
+            border-radius: 28px;
+            padding: 20px 18px 18px;
+            box-shadow: 0 6px 14px rgba(0, 20, 40, 0.02);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            animation: cardPop 0.5s ease-out;
+        }
+
+        .flash-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: #b6caf0;
+            box-shadow: 0 18px 30px rgba(26, 67, 142, 0.08);
+            background: white;
+        }
+
+        .flash-card i {
+            font-size: 1.8rem;
+            color: #1f3a6b;
+            margin-bottom: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .flash-card:hover i {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .flash-card h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0b1a3a;
+            margin-bottom: 6px;
+        }
+
+        .flash-card p {
+            font-size: 0.9rem;
+            color: #2a3b66;
+            flex: 1;
+        }
+
+        .flash-card .tech-tag {
+            background: #e5edfe;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1f3a6b;
+            display: inline-block;
+            margin-top: 10px;
+            align-self: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .flash-card:hover .tech-tag {
+            background: #1f3a6b;
+            color: white;
+        }
+
+        .flash-card .project-link {
+            margin-top: 10px;
+            color: #1f3a6b;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .flash-card .project-link:hover {
+            color: #2a4b8a;
+            transform: translateX(5px);
+        }
+
+        /* Achievement flash variant */
+        .achievement-flash {
+            background: #fafcff;
+            border-left: 6px solid #1f3a6b;
+        }
+
+        .achievement-flash i {
+            color: #f4b942;
+        }
+
+        /* Coding Profiles */
+        .coding-profiles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 10px 0 8px;
+        }
+
+        .coding-profile {
+            background: #f5f9ff;
+            border: 1px solid #e3ebfc;
+            border-radius: 40px;
+            padding: 10px 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #0b1a3a;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .coding-profile i {
+            font-size: 1.3rem;
+            color: #1f3a6b;
+        }
+
+        .coding-profile:hover {
+            background: #1f3a6b;
+            color: white;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 24px rgba(26, 67, 142, 0.15);
+        }
+
+        .coding-profile:hover i {
+            color: white;
+        }
+
+        .coding-profile .count {
+            background: #eef3fe;
+            padding: 2px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1f3a6b;
+        }
+
+        .coding-profile:hover .count {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* Strengths */
+        .strength-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 10px 0 8px;
+        }
+
+        .strength-item {
+            background: #f5f9ff;
+            border: 1px solid #e3ebfc;
+            border-radius: 40px;
+            padding: 10px 20px;
+            text-align: center;
+            font-weight: 500;
+            color: #0b1a3a;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .strength-item i {
+            color: #1f3a6b;
+        }
+
+        .strength-item:hover {
+            background: #1f3a6b;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(26, 67, 142, 0.12);
+        }
+
+        .strength-item:hover i {
+            color: white;
+        }
+
+        /* Contact section */
+        .contact-box {
+            background: #f5f9ff;
+            padding: 24px 32px;
+            border-radius: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            border: 1px solid #e3ebfc;
+            margin-top: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-box:hover {
+            transform: translateY(-3px);
+        }
+
+        .contact-box a {
+            color: #1f3a6b;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-box a i {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-box a:hover {
+            color: #2a4b8a;
+            transform: translateY(-2px);
+        }
+
+        .contact-box a:hover i {
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px 18px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .flash-grid {
+                grid-template-columns: 1fr;
+            }
+            .edu-row {
+                flex-direction: column;
+            }
+            .focus-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .focus-card .focus-tags {
+                justify-content: center;
+            }
+            .strength-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-content">
-      <!-- replace 'portfolioimg.jpg' with your actual image file -->
-      <img src="portfolioimg.jpg" alt="Varsha Vijayaragavan" class="profile-img" />
-      <h1>Varsha Vijayaragavan</h1>
-      <span class="badge"><i class="fas fa-graduation-cap" style="margin-right: 8px;"></i>Computer Science Engineering</span>
-      <p class="tagline">
-        <i class="fas fa-code" style="margin-right: 6px; color: #1f3a6b;"></i>
-        Java · DSA · Web · AI & IoT · building technology-driven solutions
-      </p>
-      <div class="links">
-        <a href="https://github.com/varsha01280" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://www.linkedin.com/in/varsha-vijayaragavan-009707326/" target="_blank"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-        <a href="#"><i class="fas fa-file-alt"></i> Resume</a>
-        <a href="mailto:varshavijayaragavan28@gmail.com"><i class="fas fa-envelope"></i> Email</a>
-      </div>
-    </div>
-  </section>
+<div class="container">
 
-  <div class="container">
+    <!-- HERO SECTION (centered) -->
+    <section class="hero">
+        <!-- replace 'portfolioimg.jpg' with your actual image -->
+        <img src="portfolioimg.jpg" alt="Varsha Vijayaragavan" class="profile-img" />
+        <h1>Varsha Vijayaragavan</h1>
+        <div class="badge"><i class="fas fa-graduation-cap" style="margin-right: 8px;"></i>Computer Science Engineering</div>
+        <p class="tagline">
+            <i class="fas fa-code" style="margin-right: 6px; color: #1f3a6b;"></i>
+            Java · DSA · Web Development · AI & IoT
+        </p>
+        <div class="links">
+            <a href="https://github.com/varsha01280" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://www.linkedin.com/in/varsha-vijayaragavan-009707326/" target="_blank"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+            <a href="#"><i class="fas fa-file-alt"></i> Resume</a>
+            <a href="mailto:varshavijayaragavan28@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+        </div>
+    </section>
 
-    <!-- ABOUT -->
-    <section>
-      <div class="section-title">
+    <!-- ABOUT ME (enhanced) -->
+    <div class="section-title">
         <i class="fas fa-user-astronaut"></i> About Me
-      </div>
-      <div class="about-text">
+    </div>
+    <div class="about-text">
         <p>
-          I am a Computer Science and Engineering student with a strong interest in software development,
-          problem-solving, and emerging technologies. I enjoy building practical solutions that combine
-          technology with real-world applications — especially in web development, AI, and IoT.
+            I am a Computer Science and Engineering student at <strong>Kongu Engineering College</strong> with a strong passion for problem-solving, software development, and emerging technologies. I enjoy transforming ideas into practical solutions through projects in Web Development, Artificial Intelligence, and IoT.
         </p>
         <p style="margin-top: 12px;">
-          Currently sharpening my skills in <strong>Java, Data Structures & Algorithms, and full-stack development</strong>
-          while preparing for technical interviews. I thrive on continuous learning and bring a creative,
-          solution-oriented mindset to every project.
+            My interests include <strong>Java programming, Data Structures & Algorithms, Full-Stack Development</strong>, and building technology-driven applications that solve real-world challenges. I actively participate in hackathons, technical events, and project-based learning experiences to continuously improve my technical and analytical skills.
         </p>
-      </div>
-    </section>
+        <p style="margin-top: 12px;">
+            I believe that consistency, curiosity, and continuous learning are the key factors in becoming a successful software engineer, and I strive to apply these values in every project and challenge I undertake.
+        </p>
+    </div>
 
-    <!-- SKILLS (expanded) -->
-    <section>
-      <div class="section-title">
+    <!-- CAREER OBJECTIVE -->
+    <div class="section-title">
+        <i class="fas fa-bullseye"></i> Career Objective
+    </div>
+    <div class="objective-box">
+        <strong>Aspiring Software Engineer</strong> seeking opportunities to apply my programming, problem-solving, and development skills in real-world projects. Passionate about learning new technologies, contributing to innovative solutions, and growing as a full-stack developer and software professional.
+    </div>
+
+    <!-- CURRENT FOCUS -->
+    <div class="section-title">
+        <i class="fas fa-crosshairs"></i> Current Focus
+    </div>
+    <div class="focus-card">
+        <div class="focus-title">
+            <i class="fas fa-rocket" style="font-size: 1.6rem;"></i> 🎯 What I'm Working On
+        </div>
+        <div class="focus-tags">
+            <span class="focus-tag"><i class="fab fa-java"></i> Java & DSA</span>
+            <span class="focus-tag"><i class="fas fa-brain"></i> Problem Solving</span>
+            <span class="focus-tag"><i class="fas fa-code"></i> Full Stack Development</span>
+            <span class="focus-tag"><i class="fas fa-briefcase"></i> Placement Preparation</span>
+            <span class="focus-tag"><i class="fas fa-robot"></i> AI & IoT Projects</span>
+        </div>
+    </div>
+
+    <!-- EDUCATION (flash cards) -->
+    <div class="section-title">
+        <i class="fas fa-graduation-cap"></i> Education
+    </div>
+    <div class="edu-row">
+        <div class="edu-flash">
+            <h4>📘 10th Grade</h4>
+            <div class="school">SRV Girls Higher Secondary School</div>
+            <div class="marks">481/500 <span>(96.2%)</span></div>
+        </div>
+        <div class="edu-flash">
+            <h4>📘 12th Grade</h4>
+            <div class="school">SRV Girls Higher Secondary School</div>
+            <div class="marks">550/600 <span>(92.6%)</span></div>
+        </div>
+        <div class="edu-flash">
+            <h4>🎓 B.E. CSE (3rd Sem)</h4>
+            <div class="school">Kongu Engineering College</div>
+            <div class="marks">CGPA <span>8.50</span></div>
+        </div>
+    </div>
+
+    <!-- CODING PROFILES -->
+    <div class="section-title">
+        <i class="fas fa-laptop-code"></i> Coding Profiles
+    </div>
+    <div class="coding-profiles">
+        <a href="#" class="coding-profile" target="_blank">
+            <i class="fas fa-code"></i> LeetCode
+            <span class="count">130+ solved</span>
+        </a>
+        <a href="#" class="coding-profile" target="_blank">
+            <i class="fas fa-code"></i> GeeksforGeeks
+        </a>
+        <a href="#" class="coding-profile" target="_blank">
+            <i class="fas fa-code"></i> HackerRank
+        </a>
+        <a href="https://github.com/varsha01280" class="coding-profile" target="_blank">
+            <i class="fab fa-github"></i> GitHub
+        </a>
+    </div>
+
+    <!-- STRENGTHS -->
+    <div class="section-title">
+        <i class="fas fa-star"></i> Strengths
+    </div>
+    <div class="strength-grid">
+        <div class="strength-item"><i class="fas fa-check-circle"></i> Problem Solving</div>
+        <div class="strength-item"><i class="fas fa-bolt"></i> Quick Learner</div>
+        <div class="strength-item"><i class="fas fa-users"></i> Team Collaboration</div>
+        <div class="strength-item"><i class="fas fa-project-diagram"></i> Project Development</div>
+        <div class="strength-item"><i class="fas fa-graduation-cap"></i> Continuous Learning</div>
+        <div class="strength-item"><i class="fas fa-handshake"></i> Adaptability</div>
+    </div>
+
+    <!-- SKILLS (flash grid) -->
+    <div class="section-title">
         <i class="fas fa-cogs"></i> Skills & Technologies
-      </div>
+    </div>
+    <div class="flash-grid">
+        <div class="flash-card"><i class="fab fa-java"></i><h5>Java</h5><p>Core, OOP, Collections, Multithreading</p></div>
+        <div class="flash-card"><i class="fas fa-code"></i><h5>Web Development</h5><p>HTML, CSS, Bootstrap, React (Basics), PHP</p></div>
+        <div class="flash-card"><i class="fas fa-database"></i><h5>Database</h5><p>MySQL, MongoDB (Basics)</p></div>
+        <div class="flash-card"><i class="fas fa-tools"></i><h5>Tools</h5><p>Git, GitHub, VS Code, Google Colab</p></div>
+        <div class="flash-card"><i class="fas fa-diagram-project"></i><h5>DSA</h5><p>Arrays, Linked Lists, Trees, Graphs, DP</p></div>
+        <div class="flash-card"><i class="fas fa-network-wired"></i><h5>Core Concepts</h5><p>OOP, DBMS, Networks, OS</p></div>
+    </div>
 
-      <!-- Programming Languages -->
-      <div class="skill-category">
-        <h4><i class="fas fa-terminal"></i> Programming Languages</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Java</span>
-          <span class="skill-tag">C</span>
-          <span class="skill-tag">JavaScript</span>
-        </div>
-      </div>
-
-      <!-- Web & DB -->
-      <div class="skill-category">
-        <h4><i class="fas fa-code"></i> Web & Database</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">HTML</span>
-          <span class="skill-tag">CSS</span>
-          <span class="skill-tag">Bootstrap</span>
-          <span class="skill-tag">React (Basics)</span>
-          <span class="skill-tag">PHP</span>
-          <span class="skill-tag">MySQL</span>
-          <span class="skill-tag">MongoDB (Basics)</span>
-        </div>
-      </div>
-
-      <!-- Tools & Core -->
-      <div class="skill-category">
-        <h4><i class="fas fa-tools"></i> Tools & Core Concepts</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">GitHub</span>
-          <span class="skill-tag">VS Code</span>
-          <span class="skill-tag">Google Colab</span>
-          <span class="skill-tag">DSA</span>
-          <span class="skill-tag">OOP</span>
-          <span class="skill-tag">DBMS</span>
-          <span class="skill-tag">Computer Networks</span>
-          <span class="skill-tag">Operating Systems</span>
-        </div>
-      </div>
-
-      <!-- DSA detailed -->
-      <div class="skill-category">
-        <h4><i class="fas fa-diagram-project"></i> Data Structures & Algorithms</h4>
-        <div class="skill-tags">
-          <span class="skill-tag">Arrays</span>
-          <span class="skill-tag">Strings</span>
-          <span class="skill-tag">HashMap</span>
-          <span class="skill-tag">HashSet</span>
-          <span class="skill-tag">Linked List</span>
-          <span class="skill-tag">Stack</span>
-          <span class="skill-tag">Queue</span>
-          <span class="skill-tag">Trees</span>
-          <span class="skill-tag">Graphs</span>
-          <span class="skill-tag">DP (Learning)</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section>
-      <div class="section-title">
+    <!-- PROJECTS (flash grid with GitHub links) -->
+    <div class="section-title">
         <i class="fas fa-laptop-code"></i> Projects
-      </div>
-      <div class="project-grid">
-        <div class="project-card">
-          <h3>Smart Crop Advisor</h3>
-          <span class="tech"><i class="fas fa-leaf"></i> HTML · CSS · PHP · Sensors</span>
-          <p>Agriculture recommendation system providing fertilizer &amp; pesticide advice based on crop, soil, and environment.</p>
+    </div>
+    <div class="flash-grid">
+      <div class="flash-card">
+            <i class="fas fa-water"></i>
+            <h5>Smart Water IoT System</h5>
+            <p>IoT‑based monitoring & optimisation for water usage.</p>
+            <span class="tech-tag">Sensors · Embedded</span>
+            <a href="https://github.com/varsha01280/hackbuzz" class="project-link" target="_blank"><i class="fab fa-github"></i> View on GitHub →</a>
         </div>
-        <div class="project-card">
-          <h3>Food Delivery Web App</h3>
-          <span class="tech"><i class="fas fa-utensils"></i> HTML · CSS · Bootstrap · JS</span>
-          <p>Swiggy-inspired responsive platform for browsing restaurants, menus, cart, and order placement.</p>
+        <div class="flash-card">
+            <i class="fas fa-leaf"></i>
+            <h5>Smart Crop Advisor</h5>
+            <p>Fertilizer & pesticide recommendation using sensors & PHP.</p>
+            <span class="tech-tag">HTML · CSS · PHP</span>
+            <a href="https://github.com/varsha01280/smart-crop-advisor" class="project-link" target="_blank"><i class="fab fa-github"></i> View on GitHub →</a>
         </div>
-        <div class="project-card">
-          <h3>AI Kolam Pattern Generator</h3>
-          <span class="tech"><i class="fas fa-paint-brush"></i> Python · Colab · GAN</span>
-          <p>AI-assisted tool preserving traditional Kolam art by generating alternative inner patterns while retaining outer structure.</p>
+        <div class="flash-card">
+            <i class="fas fa-utensils"></i>
+            <h5>Food Delivery Web App</h5>
+            <p>Swiggy‑inspired responsive platform with cart & orders.</p>
+            <span class="tech-tag">Bootstrap · JavaScript</span>
+            <a href="https://github.com/varsha01280/food-delivery-app" class="project-link" target="_blank"><i class="fab fa-github"></i> View on GitHub →</a>
         </div>
-        <div class="project-card">
-          <h3>Smart Water IoT System</h3>
-          <span class="tech"><i class="fas fa-water"></i> IoT · Sensors · Embedded</span>
-          <p>IoT-based monitoring system for efficient water usage and automated optimisation.</p>
+        <div class="flash-card">
+            <i class="fas fa-paint-brush"></i>
+            <h5>AI Kolam Generator</h5>
+            <p>Preserves traditional Kolam with GAN‑based inner patterns.</p>
+            <span class="tech-tag">Python · Colab</span>
+            <a href="https://github.com/varsha01280/kolam-generator" class="project-link" target="_blank"><i class="fab fa-github"></i> View on GitHub →</a>
         </div>
-      </div>
-    </section>
+        
+    </div>
 
-    <!-- ACHIEVEMENTS -->
-    <section>
-      <div class="section-title">
+    <!-- ACHIEVEMENTS (flash grid) -->
+    <div class="section-title">
         <i class="fas fa-trophy"></i> Achievements
-      </div>
-      <div class="achievement-list">
-        <div class="achievement-item">
-          <i class="fas fa-medal"></i> <strong>First Prize – LangChain Competition</strong>
-          <p style="margin-top: 4px;">Secured 1st prize at <strong>Vivere</strong> for innovative AI application using LangChain.</p>
+    </div>
+    <div class="flash-grid">
+        <div class="flash-card achievement-flash">
+            <i class="fas fa-medal"></i>
+            <h5>🏆 LangChain Competition</h5>
+            <p>First Prize at Vivere for innovative AI application.</p>
         </div>
-        <div class="achievement-item">
-          <i class="fas fa-trophy"></i> <strong>First Prize – HackBuzz</strong>
-          <p style="margin-top: 4px;">Won 1st prize for <strong>Smart Water IoT System</strong>, demonstrating practical IoT for water management.</p>
+        <div class="flash-card achievement-flash">
+            <i class="fas fa-trophy"></i>
+            <h5>🏆 HackBuzz</h5>
+            <p>First Prize for Smart Water IoT System.</p>
         </div>
-        <div class="achievement-item">
-          <i class="fas fa-code"></i> <strong>Active DSA Learner</strong>
-          <p style="margin-top: 4px;">Consistently practicing Data Structures &amp; Algorithms to strengthen problem-solving for technical interviews.</p>
+        <div class="flash-card achievement-flash">
+            <i class="fas fa-code"></i>
+            <h5>⚡ Active DSA Learner</h5>
+            <p>130+ problems solved on LeetCode, consistent practice.</p>
         </div>
-        <div class="achievement-item">
-          <i class="fas fa-rocket"></i> <strong>Project‑Based Learning</strong>
-          <p style="margin-top: 4px;">Built projects across Web, IoT, Agritech, and AI – blending creativity with technology.</p>
+        <div class="flash-card achievement-flash">
+            <i class="fas fa-rocket"></i>
+            <h5>🚀 Project‑Based Learning</h5>
+            <p>Web, IoT, Agritech & AI projects with real-world impact.</p>
         </div>
-      </div>
-    </section>
+    </div>
 
     <!-- CONTACT -->
-    <section style="border-bottom: none; padding-bottom: 60px;">
-      <div class="section-title">
-        <i class="fas fa-paper-plane"></i> Let’s Connect
-      </div>
-      <div class="contact-info">
+    <div class="section-title">
+        <i class="fas fa-paper-plane"></i> Let's Connect
+    </div>
+    <div class="contact-box">
         <a href="mailto:varshavijayaragavan28@gmail.com"><i class="fas fa-envelope"></i> varshavijayaragavan28@gmail.com</a>
         <a href="https://github.com/varsha01280" target="_blank"><i class="fab fa-github"></i> github.com/varsha01280</a>
         <a href="https://www.linkedin.com/in/varsha-vijayaragavan-009707326/" target="_blank"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-      </div>
-    </section>
+    </div>
 
-  </div>
+    <!-- Footer -->
+    <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #eef3fc; color: #5a6e96; font-size: 0.9rem;">
+        &copy; 2026 Varsha Vijayaragavan · Built with ❤️
+    </div>
 
-  <!-- footer (optional) -->
-  <footer style="background: #f0f5ff; padding: 24px 0; text-align: center; border-top: 1px solid #dae2f5;">
-    <p style="color: #2a3b66; font-size: 0.95rem;">&copy; 2026 Varsha Vijayaragavan · built with ❤️</p>
-  </footer>
+</div>
 
 </body>
 </html>
